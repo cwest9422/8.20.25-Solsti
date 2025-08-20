@@ -1,0 +1,579 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 18% 7%; /* #0A0D12 - Deep charcoal black */
+    --foreground: 240 8% 92%; /* #EAEAF0 - Light gray/off-white */
+    --card: 215 17% 10%; /* #11151C - Card background */
+    --card-foreground: 240 8% 92%; /* #EAEAF0 - Light gray for card text */
+    --popover: 215 17% 10%;
+    --popover-foreground: 240 8% 92%;
+    --primary: 45 70% 57%; /* #f4d35e - Bright Gold */
+    --primary-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze for text */
+    --secondary: 40 60% 45%; /* #b68d2f - Deep Gold */
+    --secondary-foreground: 50 85% 88%; /* #fff3c2 - Light Highlight */
+    --muted: 215 17% 16%; /* #1A1F29 - Section tint for muted background */
+    --muted-foreground: 215 10% 65%; /* Muted text color */
+    --accent: 50 85% 88%; /* #fff3c2 - Light Highlight for accents */
+    --accent-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze for accent text */
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 14% 25%; /* #2A3140 - Border/divider color */
+    --input: 215 17% 10%; /* Card background for inputs */
+    --ring: 45 70% 57%; /* #f4d35e - Bright Gold for focus rings */
+    --radius: 0.5rem;
+    --chart-1: 45 70% 57%; /* #f4d35e - Bright Gold */
+    --chart-2: 40 60% 45%; /* #b68d2f - Deep Gold */
+    --chart-3: 50 85% 88%; /* #fff3c2 - Light Highlight */
+    --chart-4: 40 85% 20%; /* #5a4520 - Dark Bronze */
+    --chart-5: 215 17% 10%; /* Card background */
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 70% 57%) 0%, hsl(40 60% 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(215 18% 7%) 0%, hsl(215 17% 10%) 50%, hsl(215 18% 7%) 100%);
+    --gradient-neural: radial-gradient(ellipse at center, hsl(45 70% 57% / 0.1) 0%, transparent 70%);
+    --gradient-accent: linear-gradient(135deg, hsl(45 70% 57%) 0%, hsl(50 85% 88%) 100%);
+
+    /* Sidebar colors */
+    --sidebar-background: 215 18% 7%;
+    --sidebar-foreground: 240 8% 92%;
+    --sidebar-primary: 45 70% 57%; /* #f4d35e - Bright Gold */
+    --sidebar-primary-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze */
+    --sidebar-accent: 40 60% 45%; /* #b68d2f - Deep Gold */
+    --sidebar-accent-foreground: 50 85% 88%; /* #fff3c2 - Light Highlight */
+    --sidebar-border: 214 14% 25%;
+    --sidebar-ring: 45 70% 57%; /* #f4d35e - Bright Gold */
+  }
+
+  .dark {
+    --background: 215 18% 7%; /* #0A0D12 - Deep charcoal black */
+    --foreground: 240 8% 92%; /* #EAEAF0 - Light gray/off-white */
+    --card: 215 17% 10%; /* #11151C - Card background */
+    --card-foreground: 240 8% 92%; /* #EAEAF0 - Light gray for card text */
+    --popover: 215 17% 10%;
+    --popover-foreground: 240 8% 92%;
+    --primary: 45 70% 57%; /* #f4d35e - Bright Gold */
+    --primary-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze for text */
+    --secondary: 40 60% 45%; /* #b68d2f - Deep Gold */
+    --secondary-foreground: 50 85% 88%; /* #fff3c2 - Light Highlight */
+    --muted: 215 17% 16%; /* #1A1F29 - Section tint for muted background */
+    --muted-foreground: 215 10% 65%; /* Muted text color */
+    --accent: 50 85% 88%; /* #fff3c2 - Light Highlight for accents */
+    --accent-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze for accent text */
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 14% 25%; /* #2A3140 - Border/divider color */
+    --input: 215 17% 10%; /* Card background for inputs */
+    --ring: 45 70% 57%; /* #f4d35e - Bright Gold for focus rings */
+
+    /* Sidebar colors for dark mode */
+    --sidebar-background: 215 18% 7%;
+    --sidebar-foreground: 240 8% 92%;
+    --sidebar-primary: 45 70% 57%; /* #f4d35e - Bright Gold */
+    --sidebar-primary-foreground: 40 85% 20%; /* #5a4520 - Dark Bronze */
+    --sidebar-accent: 40 60% 45%; /* #b68d2f - Deep Gold */
+    --sidebar-accent-foreground: 50 85% 88%; /* #fff3c2 - Light Highlight */
+    --sidebar-border: 214 14% 25%;
+    --sidebar-ring: 45 70% 57%; /* #f4d35e - Bright Gold */
+
+    /* Form styling variables */
+    --form-input-bg: 210 11% 15%; /* #1E1E1E - Dark form background */
+    --form-input-border: 215 15% 35%; /* #555 - Muted border */
+    --form-input-border-focus: 208 70% 58%; /* #4A90E2 - Focus accent */
+    --form-button-bg: 43 68% 56%; /* #C8A951 - Dark gold button */
+    --form-button-hover: 43 68% 66%; /* Lighter gold on hover */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-lg leading-relaxed;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply leading-tight;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  h1 { margin-bottom: 2rem; }
+  h2 { margin-bottom: 1.75rem; }
+}
+
+@layer components {
+  /* Grid System - 12 columns with 8px spacing scale */
+  .grid-system {
+    @apply grid grid-cols-12 gap-2;
+  }
+  
+  .col-span-full { @apply col-span-12; }
+  .col-span-half { @apply col-span-6; }
+  .col-span-third { @apply col-span-4; }
+  .col-span-quarter { @apply col-span-3; }
+  
+  /* Spacing Scale - 8px base */
+  .spacing-1 { @apply p-2; } /* 8px */
+  .spacing-2 { @apply p-4; } /* 16px */
+  .spacing-3 { @apply p-6; } /* 24px */
+  .spacing-4 { @apply p-8; } /* 32px */
+  .spacing-5 { @apply p-10; } /* 40px */
+  .spacing-6 { @apply p-12; } /* 48px */
+  
+  /* Consistent Section Spacing */
+  .section-spacing {
+    @apply py-20 md:py-32;
+  }
+  
+  /* Enhanced Premium Cards */
+  .premium-card {
+    @apply bg-card backdrop-blur-sm border border-border/50 transition-all duration-200 ease-out;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px -2px hsl(var(--primary) / 0.1);
+    padding: 24px;
+  }
+  
+  .premium-card:hover {
+    @apply border-primary/30 transform -translate-y-1;
+    box-shadow: 0 8px 24px -4px hsl(var(--primary) / 0.15);
+  }
+  
+  /* Button Enhancements */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 font-semibold;
+    letter-spacing: -0.1px;
+  }
+  
+  .btn-primary:hover {
+    @apply transform translate-y-[-1px] brightness-110;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-200 font-semibold;
+    letter-spacing: -0.1px;
+  }
+  
+  .btn-secondary:hover {
+    @apply transform translate-y-[-1px];
+  }
+  
+  /* Utilities */
+  .gold-accent {
+    @apply text-primary;
+  }
+  
+  .elegant-quote {
+    @apply text-2xl md:text-3xl font-light italic text-center text-muted-foreground leading-relaxed;
+  }
+  
+  /* Smooth animations */
+  .fade-in-section {
+    @apply transition-all duration-200 ease-out;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .fade-in-section.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  /* Card Heights */
+  .card-equal-height {
+    @apply h-full flex flex-col;
+  }
+
+  /* Modern Form Styling */
+  .form-input {
+    background-color: hsl(var(--form-input-bg));
+    border: 1px solid hsl(var(--form-input-border));
+    color: hsl(var(--foreground));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: hsl(var(--form-input-border-focus));
+    box-shadow: 0 0 0 3px hsl(var(--form-input-border-focus) / 0.1);
+  }
+
+  .form-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .form-button {
+    background-color: hsl(var(--form-button-bg));
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+  }
+
+  .form-button:hover {
+    background-color: hsl(var(--form-button-hover));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px hsl(var(--form-button-bg) / 0.4);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Mobile Premium Enhancements - Responsive Only */
+@media (max-width: 1024px) {
+  /* Tablet spacing refinements */
+  .section-spacing {
+    @apply py-16;
+  }
+  
+  .premium-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Global mobile typography and layout */
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  /* Global section spacing */
+  section {
+    padding: 32px 20px;
+  }
+  
+  /* Enhanced mobile sections (legacy) */
+  .section-spacing {
+    @apply py-12 px-6;
+  }
+  
+  /* Premium mobile cards */
+  .premium-card {
+    padding: 24px 20px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+  
+  .premium-card:hover {
+    @apply transform-none;
+    box-shadow: 0 4px 16px -2px hsl(var(--primary) / 0.12);
+  }
+  
+  /* Mobile button optimizations */
+  .btn-primary, .btn-secondary {
+    @apply w-full py-4 px-6 text-lg font-semibold rounded-2xl;
+    min-height: 44px;
+    letter-spacing: -0.05px;
+  }
+  
+  .btn-primary:hover, .btn-secondary:hover {
+    @apply transform-none brightness-105;
+  }
+  
+  /* Mobile typography improvements */
+  h1 {
+    @apply text-3xl leading-tight;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  
+  /* Global mobile typography */
+  h2 {
+    font-size: clamp(22px, 5vw, 28px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: clamp(18px, 4.6vw, 22px);
+    line-height: 1.25;
+  }
+
+  /* Text content constraints */
+  p, li {
+    max-width: 38ch;
+  }
+
+  /* Consistent vertical rhythm */
+  .stack > * + * {
+    margin-top: 16px;
+  }
+
+  /* Global mobile card styling */
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  /* Global mobile button styling */
+  .btn {
+    min-height: 48px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  /* Collapse multi-column grids */
+  .grid-2, .grid-3 {
+    display: block;
+  }
+
+  /* Spacer utility */
+  .spacer-lg {
+    height: 24px;
+  }
+
+  /* A) What You'll Achieve (Results section) */
+  .achieve-intro {
+    margin-bottom: 16px;
+  }
+  
+  .achieve-cards .card {
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  
+  .achieve-cards .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* B) Board-ready → Our Commitments to You (Guarantee section) */
+  .board-ready {
+    margin: 8px 0 20px;
+  }
+  
+  .commitments p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* C) CTA + Consultation Form */
+  .cta-wrap {
+    gap: 16px;
+  }
+  
+  .cta-wrap .btn-primary {
+    width: 100%;
+    height: 50px;
+  }
+  
+  .form-field {
+    margin-bottom: 16px;
+  }
+  
+  .form-field input, 
+  .form-field textarea {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+
+  /* D) Cards/Feature Pillars (Services section) */
+  .feature {
+    display: block;
+  }
+  
+  .feature .icon {
+    margin-bottom: 12px;
+  }
+  
+  .feature ul li {
+    margin-bottom: 12px;
+  }
+
+  /* E) Outcomes Grid (Results section) */
+  .outcomes-grid {
+    display: block;
+  }
+  
+  .outcomes-grid .card {
+    margin-bottom: 16px;
+    padding: 18px;
+  }
+
+  /* Navigation & Footer (Mobile) */
+  header {
+    height: 60px;
+    padding: 0 16px;
+    backdrop-filter: saturate(120%) blur(8px);
+  }
+  
+  nav a {
+    padding: 10px 12px;
+  }
+  
+  footer .cols {
+    display: block;
+  }
+  
+  footer .cols > * + * {
+    margin-top: 16px;
+  }
+
+  /* 5) Visual & Contrast Tweaks */
+  /* Mobile hub label font sizing */
+  .mobile-label {
+    font-size: 14px;
+  }
+  
+  /* Reduced mesh opacity behind text */
+  .bg-gradient-neural {
+    opacity: 0.15;
+  }
+
+  /* 6) Performance & Accessibility */
+  /* Form input enhancements for mobile */
+  input[type="email"] {
+    inputmode: email;
+  }
+  
+  input[type="tel"] {
+    inputmode: tel;
+  }
+  
+  input[name="name"], 
+  input[name="firstName"],
+  input[name="lastName"] {
+    autocomplete: name;
+  }
+  
+  input[name="email"] {
+    autocomplete: email;
+  }
+  
+  input[name="phone"] {
+    autocomplete: tel;
+  }
+  
+  input[name="company"] {
+    autocomplete: organization;
+  }
+
+  /* Touch-friendly tap targets */
+  button, 
+  [role="button"], 
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 7) QA Checklist fixes */
+  /* Prevent orphan words in headings */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  
+  /* Ensure no clipped characters at 320px */
+  @media (max-width: 320px) {
+    .hero-headline {
+      font-size: clamp(24px, 7vw, 32px);
+      line-height: 1.1;
+    }
+  }
+  
+  /* Mobile spacing improvements */
+  .fade-in-section {
+    @apply mb-6;
+  }
+  
+  /* Mobile grid system */
+  .grid-system {
+    @apply gap-4;
+  }
+  
+  /* Enhanced mobile readability */
+  p {
+    @apply text-base leading-relaxed mb-4;
+    line-height: 1.65;
+  }
+  
+  /* Mobile-optimized animations */
+  @keyframes fadeInUpMobile {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .fade-in-section {
+    animation: fadeInUpMobile 0.4s ease-out forwards;
+  }
+  
+  /* Touch-friendly interactions */
+  button, a {
+    @apply touch-manipulation;
+  }
+  
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Hero-specific mobile styling */
+  .hero-headline {
+    font-size: clamp(28px, 5.8vw, 36px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 36ch;
+    margin: 0 auto 20px auto;
+    padding: 24px 20px;
+    border-radius: 16px;
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(12px);
+  }
+  
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 32px;
+  }
+  
+  .hero-ctas .btn {
+    height: 48px;
+    font-size: 16px;
+    width: 100%;
+    border-radius: 16px;
+  }
+  
+  .hero-ctas .btn:hover {
+    transform: none;
+  }
+  
+  .hero-metrics {
+    margin-top: 16px;
+  }
+  
+  .hero-graphic {
+    opacity: 0.9;
+    filter: contrast(1.05);
+  }
+}
